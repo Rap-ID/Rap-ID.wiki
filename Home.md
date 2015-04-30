@@ -1,13 +1,13 @@
-WiAuth接口文档
+Interface Documents
 =====
 
-软件工作文档
+Working& Communicating Document
 -----
 
-<del>网络数据包</del>
+[局域网络通信文档](Local_Network)
+[Web API Document](Web_API)
 
-Windows接口文档
+Windows Interface Document
 -----
 
-[Windows API文档](Windows_API)
-
+[Windows API Document](Windows_API)
