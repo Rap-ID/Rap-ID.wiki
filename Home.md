@@ -1,10 +1,11 @@
-Interface Documents
+Documents
 =====
 
 Working& Communicating Document
 -----
 
-[局域网络通信文档](Local_Network)
+[Intranet Communication Document](Local_Network)
+
 [Web API Document](Web_API)
 
 Windows Interface Document

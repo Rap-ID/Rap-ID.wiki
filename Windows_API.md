@@ -1,26 +1,23 @@
 WiAuth Windows API文档
 =====
 
-起草：小傅Fox
+Version: `v0.3-draft-EN_US`
 
-复核：小傅Fox
+Draftsman: coderfox
 
-终审：小傅Fox
-
-版本：0.3
+Reviewer: coderfox
 
 请求方式
 -----
 
 1. URL Protocol
-2. <del>管道通信（未实现）</del>
 
 URL Protocol
 -----
 
-### 定义
+### Definition
 
-本程序向系统注册了`wiauth://`的URL Protocol。
+The program have registered a URL Protocol of `wiauth://`.
 
 ### 请求流程
 

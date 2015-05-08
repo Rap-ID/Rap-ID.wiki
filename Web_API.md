@@ -1,19 +1,27 @@
-Rap-ID Web API Document
+Web API Document
 =====
+
+Version: `v1.0-draft`
+
+Draftsman: coderfox
+
+Reviewer: coderfox
 
 /api/reg
 -----
 
 `POST`Registry a user.
 
-### 参数
+### Parameters
 
-|类型|名称|说明|必填|
+Parameters should be packed in form or JSON.
+
+|Type|Name|Explanation|Required|
 |-|-|-|-|
 |string|username|username|*|
 |string|password|password|*|
 
-### 返回
+### Result
 
 `JSON`
 
@@ -27,25 +35,27 @@ Rap-ID Web API Document
 }
 ```
 
-|XPath|类型|说明|
+|XPath|Type|Explanation|
 |-|-|-|
 |/data|int|0 represents ok.|
-|/error|object|See error referrence.|
+|/error|object|See [Error Reference](Error_Reference_Web_API).|
 
 /api/login
 -----
 
 `POST`Login.
 
-### 参数
+### Parameters
 
-|类型|名称|说明|必填|
+Parameters should be packed in form or JSON.
+
+|Type|Name|Explanation|Required|
 |-|-|-|-|
 |string|username|username|*|
 |string|password|password|*|
 |string|iccid|ICCID||
 
-### 返回
+### Result
 
 `JSON`
 
@@ -59,23 +69,25 @@ Rap-ID Web API Document
 }
 ```
 
-|XPath|类型|说明|
+|XPath|Type|Explanation|
 |-|-|-|
 |/data|string|token|
-|/error|object|See error referrence.|
+|/error|object|See [Error Reference](Error_Reference_Web_API).|
 
-/api/info
+/api/user
 -----
 
-`GET`获取信息。
+`GET`Get the data with a token.
 
-### 参数
+### Parameters
 
-|类型|名称|说明|必填|
+Parameters should be packed in query string.
+
+|Type|Name|Explanation|Required|
 |-|-|-|-|
 |string|token|token|*|
 
-### 返回
+### Result
 
 `JSON`
 
@@ -85,8 +97,8 @@ Rap-ID Web API Document
         "uid" : 1,
         "username" : "foobar",
         "identity" : {
-            "name" : "赵四",
-            "identity" : "21010119491001001X",
+            "name" : "Zhao Si",
+            "identity" : "21010119491001001X"
         }
     },
     "error" : {
@@ -96,12 +108,16 @@ Rap-ID Web API Document
 }
 ```
 
-|XPath|类型|说明|
+|XPath|Type|Explanation|
 |-|-|-|
-|/data|object|用户信息|
+|/data|object|User information|
 |/data/uid|int|UID|
-|/data/username|string|用户名|
-|/data/identity|object|实名信息|
-|/data/identity/name|string|真实姓名|
-|/data/identity/identity|string|身份证号码|
-|/error|object|See error referrence.|
+|/data/username|string|username|
+|/data/identity|object|Real-name information|
+|/data/identity/name|string|Real name|
+|/data/identity/identity|string|ID card no.|
+|/error|object|See [Error Reference](Error_Reference_Web_API).|
+
+### Notes
+
+In the result, `/data/identity` can be null if no real-name data is found in the database. In this case, the `/error` would be not 0.
